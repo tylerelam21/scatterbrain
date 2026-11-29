@@ -8,6 +8,10 @@ import { NavLink } from "@/components/nav-link";
 // "You are here": underline (not colour alone — WCAG 1.4.1) in the accent.
 const current = "text-ink underline decoration-accent decoration-1 underline-offset-[6px]";
 const currentMobile = "text-accent underline decoration-1 underline-offset-[6px]";
+// Mobile menu rows are 44px tall (Apple HIG's minimum touch target) and
+// stacked with no gap, so the whole row is tappable rather than just the
+// word — about the same rhythm as before, with no dead space between links.
+const mobileLink = "block py-2.5 transition-colors hover:text-accent";
 
 // The site's five public sections (see the brand/IA brief) — the same ones
 // a visitor sees are what the owner sees too; there's no separate private
@@ -79,25 +83,25 @@ export function Nav({ session }: { session: Session | null }) {
         </div>
 
         <MobileNavToggle>
-          <nav className="flex flex-col gap-4 text-ink">
+          <nav className="-my-2.5 flex flex-col text-ink">
             {coreLinks.map((link) => (
-              <NavLink key={link.href} href={link.href} className="transition-colors hover:text-accent" activeClassName={currentMobile}>
+              <NavLink key={link.href} href={link.href} className={mobileLink} activeClassName={currentMobile}>
                 {link.label}
               </NavLink>
             ))}
             {isOwner && (
-              <NavLink href="/calendar" className="transition-colors hover:text-accent" activeClassName={currentMobile}>
+              <NavLink href="/calendar" className={mobileLink} activeClassName={currentMobile}>
                 Calendar
               </NavLink>
             )}
             {isOwner && (
-              <NavLink href="/settings" className="transition-colors hover:text-accent" activeClassName={currentMobile}>
+              <NavLink href="/settings" className={mobileLink} activeClassName={currentMobile}>
                 Settings
               </NavLink>
             )}
           </nav>
 
-          <div className="mt-6 flex items-center justify-between border-t border-border pt-5 text-sm text-muted">
+          <div className="mt-6 flex items-center justify-between border-t border-border pt-2 text-sm text-muted">
             {session?.user ? (
               <form
                 action={async () => {
@@ -105,7 +109,7 @@ export function Nav({ session }: { session: Session | null }) {
                   await signOut();
                 }}
               >
-                <button type="submit" className="transition-colors hover:text-ink">
+                <button type="submit" className="min-h-11 pr-4 transition-colors hover:text-ink">
                   Sign out
                 </button>
               </form>
@@ -116,12 +120,12 @@ export function Nav({ session }: { session: Session | null }) {
                   await signIn("google");
                 }}
               >
-                <button type="submit" className="transition-colors hover:text-ink">
+                <button type="submit" className="min-h-11 pr-4 transition-colors hover:text-ink">
                   Sign in
                 </button>
               </form>
             )}
-            <ThemeToggle />
+            <ThemeToggle className="-mr-3.5 inline-flex h-11 w-11 items-center justify-center" />
           </div>
         </MobileNavToggle>
       </div>
