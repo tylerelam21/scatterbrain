@@ -5,6 +5,7 @@ import { createCollection } from "@/server/actions/photos";
 import { PhotoGrid } from "@/components/photos/photo-grid";
 import { PhotoLightbox } from "@/components/photos/photo-lightbox";
 import { PhotoUploader } from "@/components/photos/photo-uploader";
+import { EmptyState } from "@/components/empty-state";
 
 interface PhotosPageProps {
   searchParams: Promise<{ photo?: string }>;
@@ -61,7 +62,18 @@ export default async function PhotosPage({ searchParams }: PhotosPageProps) {
         </div>
       )}
 
-      <PhotoGrid photos={photos} basePath="/photos" />
+      <PhotoGrid
+        photos={photos}
+        basePath="/photos"
+        empty={
+          <EmptyState
+            message="No photos yet."
+            ownerMessage="No photos yet. Drop your first ones in above."
+            isOwner={isOwner}
+            links={[{ href: "/about", label: "Read about me" }, { href: "/work", label: "See my work" }]}
+          />
+        }
+      />
 
       {canSeeOpenPhoto && openPhoto && (
         <PhotoLightbox photo={openPhoto} closeHref="/photos" isOwner={isOwner} />

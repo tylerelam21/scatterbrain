@@ -4,6 +4,7 @@ import { getAppSettings } from "@/lib/db/queries/settings";
 import { SITE_CONTENT_KEYS } from "@/lib/site/content-keys";
 import { updateNowPage } from "@/server/actions/site";
 import { InlineEditable } from "@/components/home/inline-editable";
+import { EmptyState } from "@/components/empty-state";
 
 const NOW_PLACEHOLDER =
   "What you're currently working on, reading, learning, and exploring — a periodically updated snapshot, not a polished update.";
@@ -48,7 +49,13 @@ export default async function NowPage() {
             className="block whitespace-pre-wrap"
           />
         )}
-        {!isOwner && !body && <p className="text-sm text-muted">Nothing posted yet.</p>}
+        {!isOwner && !body && (
+          <EmptyState
+            message="Nothing posted yet."
+            className=""
+            links={[{ href: "/about", label: "Read about me" }, { href: "/work", label: "See my work" }]}
+          />
+        )}
       </div>
     </main>
   );

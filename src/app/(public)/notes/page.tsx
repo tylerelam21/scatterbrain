@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { getOwnerUser } from "@/lib/db/queries/users";
 import { listPublicJournalEntries } from "@/lib/db/queries/journal";
 import { createNote } from "@/server/actions/notes";
+import { EmptyState } from "@/components/empty-state";
 
 // Public "Notes" — essays, observations, unfinished thoughts. Only
 // finished (COMPLETE), visibility=PUBLIC journal entries ever show here;
@@ -45,7 +46,12 @@ export default async function NotesPage() {
       )}
 
       {notes.length === 0 ? (
-        <p className="mt-10 text-sm text-muted">Nothing published yet.</p>
+        <EmptyState
+          message="No notes published yet."
+          ownerMessage="No published notes yet. Write your first one above."
+          isOwner={isOwner}
+          links={[{ href: "/about", label: "Read about me" }, { href: "/work", label: "See my work" }]}
+        />
       ) : (
         <div className="mt-10 divide-y divide-border">
           {notes.map((note) => (

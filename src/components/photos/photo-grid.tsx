@@ -10,9 +10,19 @@ export interface PhotoGridItem {
 
 // PRD §55 — aspect-ratio reserved per photo avoids layout shift as images
 // lazy-load; no cropping/cards, just the images themselves.
-export function PhotoGrid({ photos, basePath }: { photos: PhotoGridItem[]; basePath: string }) {
+export function PhotoGrid({
+  photos,
+  basePath,
+  empty,
+}: {
+  photos: PhotoGridItem[];
+  basePath: string;
+  // Replaces the default "No photos yet." line, e.g. with an EmptyState
+  // that offers somewhere else to go.
+  empty?: React.ReactNode;
+}) {
   if (photos.length === 0) {
-    return <p className="mt-10 text-sm text-muted">No photos yet.</p>;
+    return empty ?? <p className="mt-10 text-sm text-muted">No photos yet.</p>;
   }
 
   return (

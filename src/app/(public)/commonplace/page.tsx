@@ -9,6 +9,7 @@ import { InlineEditable } from "@/components/home/inline-editable";
 import { AddShelfBookForm } from "@/components/commonplace/add-shelf-book-form";
 import { AddCommonplaceItemForm } from "@/components/commonplace/add-item-form";
 import type { BrainItemType } from "@/lib/brain/constants";
+import { EmptyState } from "@/components/empty-state";
 
 const TYPE_LABELS: Record<BrainItemType, string> = {
   THOUGHT: "Thought",
@@ -123,7 +124,12 @@ export default async function CommonplacePage() {
       {isOwner && <AddCommonplaceItemForm />}
 
       {items.length === 0 ? (
-        <p className="mt-10 text-sm text-muted">Nothing public yet.</p>
+        <EmptyState
+          message="Nothing saved here yet."
+          ownerMessage="Nothing saved yet. Add your first thought, quote or link above."
+          isOwner={isOwner}
+          links={[{ href: "/about", label: "Read about me" }, { href: "/notes", label: "Browse notes" }]}
+        />
       ) : (
         <div className="mt-10 divide-y divide-border">
           {items.map((item) => (
