@@ -60,7 +60,14 @@ export function SelectedProjects({
                     className="aspect-[16/9] w-full rounded-lg object-cover"
                   />
                 ) : (
-                  <div className="aspect-[16/9] w-full rounded-lg border border-border bg-stone/20" />
+                  // Visitors never see a blank cover box — a project without
+                  // a real image just runs text-only, per the design
+                  // brief's "never display blank placeholders."
+                  editable && (
+                    <div className="flex aspect-[16/9] w-full items-center justify-center rounded-lg border border-dashed border-border text-xs text-muted">
+                      No cover image yet
+                    </div>
+                  )
                 )}
               </Link>
               <p className="mt-3 text-ink">

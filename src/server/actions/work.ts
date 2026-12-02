@@ -6,7 +6,13 @@ import { requireOwner } from "@/lib/auth/require-owner";
 import * as workQueries from "@/lib/db/queries/work";
 import * as photoQueries from "@/lib/db/queries/photos";
 import { getAppSetting, setAppSetting } from "@/lib/db/queries/settings";
-import { PROJECT_STATUSES, type ProjectContent, type ProjectStatus } from "@/lib/work/constants";
+import {
+  PROJECT_CATEGORIES,
+  PROJECT_STATUSES,
+  type ProjectCategory,
+  type ProjectContent,
+  type ProjectStatus,
+} from "@/lib/work/constants";
 import { VISIBILITY_OPTIONS, type Visibility } from "@/lib/content/visibility";
 import { slugify } from "@/lib/work/slug";
 import { listPublicRepos, parseGithubRepo, type GithubRepoSummary } from "@/lib/github/client";
@@ -121,6 +127,7 @@ export async function updateProjectSlug(
 
 export type ProjectMetaField =
   | "status"
+  | "category"
   | "visibility"
   | "featured"
   | "sortOrder"
@@ -145,6 +152,12 @@ export async function updateProjectMetaField(
     case "status": {
       if (!(PROJECT_STATUSES as readonly string[]).includes(value)) return;
       update.status = value as ProjectStatus;
+      break;
+    }
+    case "category": {
+      update.category = (PROJECT_CATEGORIES as readonly string[]).includes(value)
+        ? (value as ProjectCategory)
+        : null;
       break;
     }
     case "visibility": {

@@ -57,6 +57,7 @@ export default async function WorkPage() {
               title={project.title}
               tagline={project.tagline}
               status={project.status}
+              category={project.category}
               featured={project.featured}
               visibility={project.visibility}
               isOwner={isOwner}

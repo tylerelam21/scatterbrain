@@ -5,7 +5,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import { auth } from "@/lib/auth";
 import { getProjectBySlug, listProjects, listTechnologiesForProject } from "@/lib/db/queries/work";
-import { PROJECT_STATUS_LABELS, type ProjectContent } from "@/lib/work/constants";
+import { PROJECT_STATUS_LABELS, projectCategoryLabel, type ProjectContent } from "@/lib/work/constants";
 import { formatRelativeDate } from "@/lib/format/relative-date";
 import { addProjectTechnology, removeProjectTechnology, updateProjectField } from "@/server/actions/work";
 import { InlineEditable } from "@/components/home/inline-editable";
@@ -82,6 +82,7 @@ export default async function ProjectPage({ params, searchParams }: ProjectPageP
                 slug={project.slug}
                 isLab={project.isLab}
                 status={project.status}
+                category={project.category}
                 visibility={project.visibility}
                 featured={project.featured}
                 sortOrder={project.sortOrder}
@@ -206,6 +207,14 @@ export default async function ProjectPage({ params, searchParams }: ProjectPageP
                   <dt className="text-xs text-muted">Status</dt>
                   <dd className="mt-0.5 text-ink">{PROJECT_STATUS_LABELS[project.status]}</dd>
                 </div>
+                {projectCategoryLabel(project.isLab, project.category) && (
+                  <div>
+                    <dt className="text-xs text-muted">Category</dt>
+                    <dd className="mt-0.5 text-ink">
+                      {projectCategoryLabel(project.isLab, project.category)}
+                    </dd>
+                  </div>
+                )}
                 {(technologies.length > 0 || editable) && (
                   <div>
                     <dt className="text-xs text-muted">Stack</dt>

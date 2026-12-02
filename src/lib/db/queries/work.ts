@@ -2,7 +2,7 @@ import { createId } from "@paralleldrive/cuid2";
 import { and, asc, desc, eq, isNotNull } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { projects, projectTechnologies } from "@/lib/db/schema";
-import type { ProjectContent, ProjectStatus } from "@/lib/work/constants";
+import type { ProjectCategory, ProjectContent, ProjectStatus } from "@/lib/work/constants";
 import type { Visibility } from "@/lib/content/visibility";
 import { indexSearchDocument, removeSearchDocument } from "@/lib/search";
 
@@ -113,6 +113,7 @@ export async function updateProject(
     contentJson: ProjectContent;
     plainText: string;
     status: ProjectStatus;
+    category: ProjectCategory | null;
     visibility: Visibility;
     featured: boolean;
     repositoryUrl: string | null;

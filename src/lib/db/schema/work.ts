@@ -10,6 +10,12 @@ export const projectStatusEnum = pgEnum("project_status", [
   "ARCHIVED",
 ]);
 
+// Dec 2026 design brief's "Professional work / Independent projects /
+// Experiments" categorization. Experiments are already distinguished by
+// isLab — this only needs to split the non-Lab bucket, so there's no
+// EXPERIMENT value here. Nullable: capture shouldn't require picking one.
+export const projectCategoryEnum = pgEnum("project_category", ["PROFESSIONAL", "INDEPENDENT"]);
+
 // PRD §47 §23 — Lab reuses the Project model via isLab rather than a separate schema.
 export const projects = pgTable("projects", {
   id: idColumn(),
@@ -20,6 +26,7 @@ export const projects = pgTable("projects", {
   contentJson: jsonb("content_json"),
   plainText: text("plain_text"),
   status: projectStatusEnum("status").notNull().default("IN_PROGRESS"),
+  category: projectCategoryEnum("category"),
   visibility: visibilityEnum("visibility").notNull().default("PRIVATE"),
   isLab: boolean("is_lab").notNull().default(false),
   featured: boolean("featured").notNull().default(false),

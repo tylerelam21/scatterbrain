@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
-import { PROJECT_STATUSES } from "@/lib/work/constants";
+import { PROJECT_CATEGORIES, PROJECT_CATEGORY_LABELS, PROJECT_STATUSES } from "@/lib/work/constants";
 import { VISIBILITY_OPTIONS } from "@/lib/content/visibility";
 import { updateProjectMetaField, type ProjectMetaField } from "@/server/actions/work";
 import { SlugForm } from "./slug-form";
@@ -12,6 +12,7 @@ interface ProjectSettingsPanelProps {
   slug: string;
   isLab: boolean;
   status: string;
+  category: string | null;
   visibility: string;
   featured: boolean;
   sortOrder: number;
@@ -35,6 +36,7 @@ export function ProjectSettingsPanel({
   slug,
   isLab,
   status,
+  category,
   visibility,
   featured,
   sortOrder,
@@ -44,6 +46,7 @@ export function ProjectSettingsPanel({
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState({
     status,
+    category: category ?? "",
     visibility,
     featured,
     sortOrder: String(sortOrder),
@@ -103,6 +106,27 @@ export function ProjectSettingsPanel({
                 ))}
               </select>
             </label>
+            {!isLab && (
+              <label className="block">
+                <span className="text-xs text-muted">Category</span>
+                <select
+                  value={values.category}
+                  onChange={(event) => {
+                    const next = event.target.value;
+                    setValues((v) => ({ ...v, category: next }));
+                    save("category", next);
+                  }}
+                  className="mt-1 w-full border-b border-border bg-transparent py-1 text-sm text-ink focus:outline-none"
+                >
+                  <option value="">Unset</option>
+                  {PROJECT_CATEGORIES.map((c) => (
+                    <option key={c} value={c}>
+                      {PROJECT_CATEGORY_LABELS[c]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label className="block">
               <span className="text-xs text-muted">Visibility</span>
               <select
