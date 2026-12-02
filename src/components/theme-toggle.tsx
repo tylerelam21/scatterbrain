@@ -2,7 +2,14 @@
 
 import { useEffect, useState } from "react";
 
-export function ThemeToggle() {
+// The glyph is only ~15×20, so the button pads it out to at least WCAG
+// 2.2's 24×24 target size (SC 2.5.8); negative margins keep the row from
+// growing. The mobile menu passes a larger, thumb-sized className.
+export function ThemeToggle({
+  className = "-my-0.5 inline-flex h-6 w-6 items-center justify-center",
+}: {
+  className?: string;
+}) {
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
 
   useEffect(() => {
@@ -31,7 +38,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      className="text-muted hover:text-ink"
+      className={`${className} text-muted hover:text-ink`}
     >
       {theme === "dark" ? "☾" : "☀"}
     </button>

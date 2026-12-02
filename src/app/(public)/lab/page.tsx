@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { listProjects } from "@/lib/db/queries/work";
 import { createProject } from "@/server/actions/work";
 import { ProjectCard } from "@/components/work/project-card";
+import { EmptyState } from "@/components/empty-state";
 
 // PRD §23 — Lab reuses the Project model (isLab=true) rather than a
 // separate schema, and shares /work/[slug] as the detail route — the
@@ -30,7 +31,12 @@ export default async function LabPage() {
       <p className="mt-2 text-sm text-muted">Experiments, prototypes, and unfinished concepts.</p>
 
       {projects.length === 0 ? (
-        <p className="mt-10 text-sm text-muted">Nothing here yet.</p>
+        <EmptyState
+          message="No experiments here yet."
+          ownerMessage="No experiments yet. Start one with New experiment."
+          isOwner={isOwner}
+          links={[{ href: "/about", label: "Read about me" }, { href: "/work", label: "See my work" }]}
+        />
       ) : (
         <div className="mt-8 divide-y divide-border">
           {projects.map((project) => (

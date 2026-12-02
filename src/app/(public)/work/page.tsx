@@ -5,6 +5,7 @@ import { getOwnerUser } from "@/lib/db/queries/users";
 import { createProject } from "@/server/actions/work";
 import { ProjectCard } from "@/components/work/project-card";
 import { GithubImportPanel } from "@/components/work/github-import-panel";
+import { EmptyState } from "@/components/empty-state";
 
 // Project creation happens right here (the button below) — there's no
 // private Studio app behind this anymore.
@@ -41,7 +42,12 @@ export default async function WorkPage() {
       )}
 
       {projects.length === 0 ? (
-        <p className="mt-10 text-sm text-muted">Nothing published yet.</p>
+        <EmptyState
+          message="No projects published yet."
+          ownerMessage="No projects yet. Start one with New project, or import one from GitHub."
+          isOwner={isOwner}
+          links={[{ href: "/about", label: "Read about me" }, { href: "/notes", label: "Browse notes" }]}
+        />
       ) : (
         <div className="mt-8 divide-y divide-border">
           {projects.map((project) => (
