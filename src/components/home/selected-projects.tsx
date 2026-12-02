@@ -10,7 +10,16 @@ interface FeaturedProject {
   heroImageId: string | null;
 }
 
-// Homepage "01 / Selected Projects" — a simple tile grid of real featured
+// A couple of real projects already have a hand-drawn editorial cover
+// (see public/work/*.svg, from the Dec 2026 design brief) instead of a
+// photo — a diagram, not a screenshot. Anything else falls back to its
+// uploaded hero photo, or an empty placeholder box.
+const ILLUSTRATED_COVERS: Record<string, string> = {
+  playbook: "/work/playbook-cover.svg",
+  "terminus-painting": "/work/terminus-cover.svg",
+};
+
+// Homepage "01 / From the workshop" — a simple tile grid of real featured
 // work, not the old alternating-spread layout (that treatment now lives
 // on each project's own case-study page). Real project data only; no
 // placeholder tiles when there's nothing featured yet.
@@ -24,25 +33,34 @@ export function SelectedProjects({
   if (projects.length === 0 && !editable) return null;
 
   return (
-    <section className="mt-20 border-t border-border pt-8">
-      <p className="text-xs tracking-[0.15em] text-muted uppercase">01 / Selected projects</p>
+    <section className="mt-16 border-t border-border pt-8">
+      <p className="text-xs tracking-[0.15em] text-muted uppercase">01 / From the workshop</p>
 
       {projects.length === 0 ? (
         <p className="mt-6 text-sm text-muted">Nothing marked Featured yet.</p>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
-          {projects.map((project) => (
+          {projects.map((project) => {
+            const illustratedCover = ILLUSTRATED_COVERS[project.slug];
+            return (
             <div key={project.id}>
               <Link href={`/work/${project.slug}`} className="block">
-                {project.heroImageId ? (
+                {illustratedCover ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- static editorial illustration, not a photo next/image needs to optimize
+                  <img
+                    src={illustratedCover}
+                    alt=""
+                    className="aspect-[16/9] w-full rounded-lg object-cover"
+                  />
+                ) : project.heroImageId ? (
                   // eslint-disable-next-line @next/next/no-img-element -- authorized, dynamically-owned photo served through /api/photos/[id]
                   <img
                     src={`/api/photos/${project.heroImageId}`}
                     alt=""
-                    className="aspect-[4/3] w-full rounded-lg object-cover"
+                    className="aspect-[16/9] w-full rounded-lg object-cover"
                   />
                 ) : (
-                  <div className="aspect-[4/3] w-full rounded-lg border border-border bg-stone/20" />
+                  <div className="aspect-[16/9] w-full rounded-lg border border-border bg-stone/20" />
                 )}
               </Link>
               <p className="mt-3 text-ink">
@@ -62,7 +80,8 @@ export function SelectedProjects({
                 </p>
               )}
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </section>

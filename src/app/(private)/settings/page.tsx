@@ -140,7 +140,7 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
               name="home.heroIntro"
               rows={3}
               defaultValue={siteContent["home.heroIntro"] ?? ""}
-              placeholder="I'm Tyler — an Atlanta-based builder, curious generalist, and aspiring entrepreneur interested in the intersection of business, technology, and community."
+              placeholder="I'm Tyler. I live in Atlanta, enjoy making useful things, and spend a good deal of time thinking about faith, work, and the places we call home."
               className="mt-1 w-full resize-none border-b border-border bg-transparent py-1 text-sm text-ink placeholder:text-muted focus:outline-none"
             />
           </label>
@@ -195,12 +195,12 @@ export default async function SettingsPage({ searchParams }: SettingsPageProps) 
             />
           </label>
           <label className="block">
-            <span className="text-xs text-muted">Footer bio line</span>
+            <span className="text-xs text-muted">Closing invitation line</span>
             <input
               type="text"
               name="home.footerBio"
               defaultValue={siteContent["home.footerBio"] ?? ""}
-              placeholder="A sentence under 'Currently in Atlanta, Georgia.'"
+              placeholder="If you're working on something interesting, I'd love to hear about it."
               className="mt-1 w-full border-b border-border bg-transparent py-1 text-sm text-ink placeholder:text-muted focus:outline-none"
             />
           </label>

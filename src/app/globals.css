@@ -11,6 +11,9 @@
   --olive: #626b50;
   --clay: #ac7358;
   --stone: #d6d0c4;
+  /* Added for the Commonplace tiles' typographic treatment — a third
+     accent alongside olive and clay, used sparingly. */
+  --slate: #394c57;
   --accent: var(--olive);
   --border: var(--stone);
   /* No standalone muted swatch in the new palette — derived as ink
@@ -35,6 +38,7 @@
   --color-olive: var(--olive);
   --color-clay: var(--clay);
   --color-stone: var(--stone);
+  --color-slate: var(--slate);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-newsreader);
@@ -52,6 +56,7 @@
   --olive: #9cae82;
   --clay: #d99b7d;
   --stone: #3a372e;
+  --slate: #7c94a3;
   --accent: var(--olive);
   --border: rgba(245, 242, 233, 0.14);
   --muted: color-mix(in srgb, var(--ink) 55%, var(--paper));

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Session } from "next-auth";
-import { signIn, signOut } from "@/lib/auth";
+import { signOut } from "@/lib/auth";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileNavToggle } from "@/components/mobile-nav-toggle";
 
@@ -46,7 +46,9 @@ export function Nav({ session }: { session: Session | null }) {
                 Settings
               </Link>
             )}
-            {session?.user ? (
+            {/* Signing in isn't a public affordance on a personal site —
+                owner access is reachable at /login, not advertised here. */}
+            {session?.user && (
               <form
                 action={async () => {
                   "use server";
@@ -55,17 +57,6 @@ export function Nav({ session }: { session: Session | null }) {
               >
                 <button type="submit" className="transition-colors hover:text-ink">
                   Sign out
-                </button>
-              </form>
-            ) : (
-              <form
-                action={async () => {
-                  "use server";
-                  await signIn("google");
-                }}
-              >
-                <button type="submit" className="transition-colors hover:text-ink">
-                  Sign in
                 </button>
               </form>
             )}
@@ -93,7 +84,7 @@ export function Nav({ session }: { session: Session | null }) {
           </nav>
 
           <div className="mt-6 flex items-center justify-between border-t border-border pt-5 text-sm text-muted">
-            {session?.user ? (
+            {session?.user && (
               <form
                 action={async () => {
                   "use server";
@@ -102,17 +93,6 @@ export function Nav({ session }: { session: Session | null }) {
               >
                 <button type="submit" className="transition-colors hover:text-ink">
                   Sign out
-                </button>
-              </form>
-            ) : (
-              <form
-                action={async () => {
-                  "use server";
-                  await signIn("google");
-                }}
-              >
-                <button type="submit" className="transition-colors hover:text-ink">
-                  Sign in
                 </button>
               </form>
             )}

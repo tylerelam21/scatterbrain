@@ -4,26 +4,33 @@ import { getOwnerUser } from "@/lib/db/queries/users";
 import { getAppSettings } from "@/lib/db/queries/settings";
 import { listProjects } from "@/lib/db/queries/work";
 import { listPublicJournalEntries } from "@/lib/db/queries/journal";
+import { listPublicBrainItems } from "@/lib/db/queries/brain";
 import { SITE_CONTENT_KEYS } from "@/lib/site/content-keys";
 import { PublicIdentity, HERO_INTRO_DEFAULT } from "@/components/home/public-identity";
+import { LatelyStrip } from "@/components/home/lately-strip";
 import { SelectedProjects } from "@/components/home/selected-projects";
 import { RecentNotes } from "@/components/home/recent-notes";
+import { CommonplaceTiles } from "@/components/home/commonplace-tiles";
+import { ClosingInvitation } from "@/components/home/closing-invitation";
 import { SiteFooter } from "@/components/home/site-footer";
 
 // One site, one view: the owner sees exactly what visitors see, just with
-// inline editing unlocked (see PublicIdentity/SelectedProjects/SiteFooter's
-// `editable` prop) — no separate private dashboard to maintain.
+// inline editing unlocked (see PublicIdentity/SelectedProjects/
+// ClosingInvitation's `editable` prop) — no separate private dashboard to
+// maintain. Section order follows the Dec 2026 design brief: hero, Lately,
+// workshop, notebook, commonplace, invitation, footer.
 export default async function Home() {
   const session = await auth();
   const isOwner = session?.user?.role === "OWNER";
 
   const owner = await getOwnerUser();
-  const [content, featuredProjects, recentNotes] = await Promise.all([
+  const [content, featuredProjects, recentNotes, commonplaceItems] = await Promise.all([
     owner
       ? getAppSettings(owner.id, [...SITE_CONTENT_KEYS])
       : Promise.resolve({} as Record<string, string>),
     listProjects({ isLab: false, publicOnly: true }),
     owner ? listPublicJournalEntries(owner.id, 5) : Promise.resolve([]),
+    owner ? listPublicBrainItems(owner.id) : Promise.resolve([]),
   ]);
 
   return (
@@ -37,23 +44,23 @@ export default async function Home() {
         </Link>
       )}
 
-      <PublicIdentity
-        intro={content["home.heroIntro"] || HERO_INTRO_DEFAULT}
-        heroPhotoId={content["home.heroPhotoId"] || null}
-        editable={isOwner}
-      />
+      <PublicIdentity intro={content["home.heroIntro"] || HERO_INTRO_DEFAULT} editable={isOwner} />
+
+      <LatelyStrip body={content["now.body"] ?? ""} />
 
       <SelectedProjects projects={featuredProjects.filter((p) => p.featured)} editable={isOwner} />
 
       <RecentNotes notes={recentNotes} />
 
-      <SiteFooter
+      <CommonplaceTiles items={commonplaceItems} />
+
+      <ClosingInvitation
         bio={content["home.footerBio"] ?? ""}
         email={content["home.email"] ?? ""}
-        linkedin={content["home.linkedin"] ?? ""}
-        github={content["home.github"] ?? ""}
         editable={isOwner}
       />
+
+      <SiteFooter linkedin={content["home.linkedin"] ?? ""} github={content["home.github"] ?? ""} />
     </main>
   );
 }
