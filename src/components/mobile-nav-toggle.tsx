@@ -35,12 +35,15 @@ export function MobileNavToggle({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="md:hidden">
+      {/* 44×44 hit area (Apple HIG / WCAG 2.5.5) with -m-1.5 so it still
+          takes up the old 32×32 in the layout — the icon doesn't move and
+          the header doesn't get taller. */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
-        className="flex h-8 w-8 shrink-0 items-center justify-center text-ink"
+        className="-m-1.5 flex h-11 w-11 shrink-0 items-center justify-center text-ink"
       >
         {open ? (
           <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
@@ -52,6 +55,18 @@ export function MobileNavToggle({ children }: { children: React.ReactNode }) {
           </svg>
         )}
       </button>
+
+      {/* Scrim over the page below the header: tapping anywhere outside the
+          panel closes the menu (the convention every mobile menu follows),
+          and it swallows that tap so it doesn't also hit a link underneath.
+          Not focusable — keyboard users have Escape and the toggle. */}
+      {open && (
+        <div
+          aria-hidden="true"
+          onClick={() => setOpen(false)}
+          className="absolute inset-x-0 top-full z-10 h-dvh bg-black/20"
+        />
+      )}
 
       <div hidden={!open} className="absolute inset-x-0 top-full z-20 border-t border-border bg-paper px-6 py-6 shadow-lg">
         {children}
