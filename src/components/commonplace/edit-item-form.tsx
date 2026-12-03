@@ -130,6 +130,16 @@ export function EditItemForm({ id, content, title, sourceUrl, imageUrl, type, on
             />
           </label>
 
+          {title && !source && (
+            <button
+              type="button"
+              onClick={() => setSource(title)}
+              className="mt-1 text-xs text-muted underline-offset-2 hover:text-ink hover:underline"
+            >
+              Search for a cover using “{title}”
+            </button>
+          )}
+
           {showBookResults && bookResults.length > 0 && (
             <ul className="absolute top-full left-0 z-10 mt-1 w-64 border border-border bg-paper shadow-lg">
               {bookResults.map((result, i) => (
