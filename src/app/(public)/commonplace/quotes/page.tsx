@@ -35,7 +35,7 @@ export default async function QuotesPage() {
         <div className="mt-12 space-y-16">
           {quotes.map((quote) => (
             <figure key={quote.id} className="border-l-2 border-accent pl-6">
-              <blockquote className="font-display text-2xl leading-snug text-ink italic">
+              <blockquote className="font-display text-2xl leading-snug whitespace-pre-wrap text-ink italic">
                 “{quote.content}”
               </blockquote>
               {(quote.title || quote.sourceUrl) && (

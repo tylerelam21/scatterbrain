@@ -46,6 +46,35 @@ export async function addCommonplaceItem(formData: FormData) {
   revalidatePath("/commonplace");
 }
 
+// Full edit of an existing item — content (including line breaks, for
+// things like poems), title, link/cover, and type. addCommonplaceItem
+// only ever creates; until this, the only way to change any of that
+// after the fact was deleting and re-adding from scratch.
+export async function updateCommonplaceItem(id: string, formData: FormData) {
+  const owner = await requireOwner();
+  const content = String(formData.get("content") ?? "").trim();
+  if (!content) return;
+
+  const title = String(formData.get("title") ?? "").trim();
+  const sourceUrl = String(formData.get("sourceUrl") ?? "").trim();
+  const imageUrl = String(formData.get("imageUrl") ?? "").trim();
+  const typeRaw = String(formData.get("type") ?? "");
+  const type = (BRAIN_ITEM_TYPES as readonly string[]).includes(typeRaw)
+    ? (typeRaw as BrainItemType)
+    : undefined;
+
+  await brainQueries.updateBrainItem(owner.id, id, {
+    content,
+    title: title || null,
+    sourceUrl: sourceUrl || null,
+    imageUrl: imageUrl || null,
+    ...(type ? { type } : {}),
+  });
+  revalidatePath("/commonplace");
+  revalidatePath("/commonplace/books");
+  revalidatePath("/commonplace/quotes");
+}
+
 export async function removeCommonplaceItem(id: string) {
   const owner = await requireOwner();
   await brainQueries.deleteBrainItem(owner.id, id);
