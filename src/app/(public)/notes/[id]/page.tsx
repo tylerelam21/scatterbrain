@@ -5,6 +5,8 @@ import { getOwnerUser } from "@/lib/db/queries/users";
 import { getJournalEntryById } from "@/lib/db/queries/journal";
 import { updateNoteField, deleteNote } from "@/server/actions/notes";
 import { InlineEditable } from "@/components/home/inline-editable";
+import { NoteCategorySelect } from "@/components/notes/note-category-select";
+import { JOURNAL_CATEGORY_LABELS, type JournalCategory } from "@/lib/journal/constants";
 
 export default async function NotePage({ params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
@@ -31,13 +33,24 @@ export default async function NotePage({ params }: { params: Promise<{ id: strin
         )}
       </div>
 
-      <p className="mt-6 text-xs text-muted">
-        {new Date(entry.journalDate).toLocaleDateString(undefined, {
-          month: "long",
-          day: "numeric",
-          year: "numeric",
-        })}
-      </p>
+      <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-muted">
+        <span>
+          {new Date(entry.journalDate).toLocaleDateString(undefined, {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+          })}
+        </span>
+        {isOwner ? (
+          <NoteCategorySelect id={entry.id} category={entry.category} />
+        ) : (
+          entry.category && (
+            <span className="tracking-wide uppercase">
+              {JOURNAL_CATEGORY_LABELS[entry.category as JournalCategory]}
+            </span>
+          )
+        )}
+      </div>
 
       <h1 className="font-display mt-2 text-4xl tracking-tight text-ink">
         <InlineEditable

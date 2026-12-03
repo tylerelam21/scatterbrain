@@ -4,16 +4,37 @@ import { getOwnerUser } from "@/lib/db/queries/users";
 import { listPublicJournalEntries } from "@/lib/db/queries/journal";
 import { createNote } from "@/server/actions/notes";
 import { EmptyState } from "@/components/empty-state";
+import { JOURNAL_CATEGORIES, JOURNAL_CATEGORY_LABELS, type JournalCategory } from "@/lib/journal/constants";
+
+interface NotesPageProps {
+  searchParams: Promise<{ category?: string }>;
+}
 
 // Public "Notes" — essays, observations, unfinished thoughts. Only
 // finished (COMPLETE), visibility=PUBLIC journal entries ever show here;
 // see listPublicJournalEntries. Owner can publish a new one right here —
-// no separate private app to go write it in.
-export default async function NotesPage() {
+// no separate private app to go write it in. ?category filters the list
+// per the design brief's Notes filters; the filter row itself only shows
+// once there's more than one category actually in use.
+export default async function NotesPage({ searchParams }: NotesPageProps) {
   const session = await auth();
   const isOwner = session?.user?.role === "OWNER";
+  const { category: categoryParam } = await searchParams;
+  const activeCategory = (JOURNAL_CATEGORIES as readonly string[]).includes(categoryParam ?? "")
+    ? (categoryParam as JournalCategory)
+    : undefined;
+
   const owner = await getOwnerUser();
-  const notes = owner ? await listPublicJournalEntries(owner.id) : [];
+  const [notes, allNotes] = owner
+    ? await Promise.all([
+        listPublicJournalEntries(owner.id, undefined, activeCategory),
+        listPublicJournalEntries(owner.id),
+      ])
+    : [[], []];
+
+  const categoriesPresent = [
+    ...new Set(allNotes.map((n) => n.category).filter(Boolean)),
+  ] as JournalCategory[];
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
@@ -36,13 +57,49 @@ export default async function NotesPage() {
             placeholder="Write something…"
             className="block w-full resize-none bg-transparent py-1 text-sm text-ink placeholder:text-muted focus:outline-none"
           />
-          <button
-            type="submit"
-            className="rounded-full bg-ink px-4 py-1.5 text-xs font-medium text-paper hover:bg-accent"
-          >
-            Publish note
-          </button>
+          <div className="flex items-center justify-between">
+            <select
+              name="category"
+              defaultValue=""
+              className="border-b border-border bg-transparent py-1 text-xs text-muted focus:border-ink focus:outline-none"
+            >
+              <option value="">No category</option>
+              {JOURNAL_CATEGORIES.map((c) => (
+                <option key={c} value={c}>
+                  {JOURNAL_CATEGORY_LABELS[c]}
+                </option>
+              ))}
+            </select>
+            <button
+              type="submit"
+              className="rounded-full bg-ink px-4 py-1.5 text-xs font-medium text-paper hover:bg-accent"
+            >
+              Publish note
+            </button>
+          </div>
         </form>
+      )}
+
+      {categoriesPresent.length > 1 && (
+        <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+          <Link
+            href="/notes"
+            className={!activeCategory ? "text-ink underline underline-offset-4" : "text-muted hover:text-ink"}
+          >
+            All
+          </Link>
+          {categoriesPresent.map((c) => (
+            <Link
+              key={c}
+              href={`/notes?category=${c}`}
+              className={
+                activeCategory === c ? "text-ink underline underline-offset-4" : "text-muted hover:text-ink"
+              }
+            >
+              {JOURNAL_CATEGORY_LABELS[c]}
+            </Link>
+          ))}
+        </div>
       )}
 
       {notes.length === 0 ? (
@@ -66,6 +123,11 @@ export default async function NotesPage() {
                   })}
                 </span>
               </div>
+              {note.category && (
+                <p className="mt-1 text-xs tracking-wide text-muted uppercase">
+                  {JOURNAL_CATEGORY_LABELS[note.category as JournalCategory]}
+                </p>
+              )}
               {note.plainText && (
                 <p className="mt-1 line-clamp-2 text-sm text-muted">{note.plainText}</p>
               )}

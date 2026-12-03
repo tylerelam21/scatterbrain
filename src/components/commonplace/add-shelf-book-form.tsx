@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { searchBooksAction } from "@/server/actions/books";
 import { addShelfBook } from "@/server/actions/site";
+import { SHELF_STATUSES, SHELF_STATUS_LABELS, type ShelfStatus } from "@/lib/commonplace/shelf";
 import type { BookSearchResult } from "@/lib/reading/book-search";
 
 const SEARCH_DEBOUNCE_MS = 350;
@@ -14,6 +15,9 @@ export function AddShelfBookForm() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<BookSearchResult[]>([]);
   const [showResults, setShowResults] = useState(false);
+  const [picked, setPicked] = useState<BookSearchResult | null>(null);
+  const [status, setStatus] = useState<ShelfStatus>("TO_READ");
+  const [annotation, setAnnotation] = useState("");
   const [isPending, startTransition] = useTransition();
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const requestIdRef = useRef(0);
@@ -40,18 +44,34 @@ export function AddShelfBookForm() {
   function pick(result: BookSearchResult) {
     setShowResults(false);
     setResults([]);
+    setQuery(result.title);
+    setPicked(result);
+  }
+
+  function reset() {
     setQuery("");
+    setPicked(null);
+    setStatus("TO_READ");
+    setAnnotation("");
+  }
+
+  function submit() {
+    if (!picked) return;
     startTransition(async () => {
-      await addShelfBook(result);
+      await addShelfBook({ ...picked, status, annotation: annotation.trim() });
+      reset();
     });
   }
 
   return (
-    <div className="relative">
+    <div className="relative space-y-2">
       <input
         type="text"
         value={query}
-        onChange={(event) => setQuery(event.target.value)}
+        onChange={(event) => {
+          setQuery(event.target.value);
+          if (picked && event.target.value !== picked.title) setPicked(null);
+        }}
         onFocus={() => results.length > 0 && setShowResults(true)}
         onBlur={() => setTimeout(() => setShowResults(false), 150)}
         placeholder={isPending ? "Adding…" : "+ Add a book"}
@@ -89,6 +109,37 @@ export function AddShelfBookForm() {
             </li>
           ))}
         </ul>
+      )}
+
+      {picked && (
+        <div className="space-y-2 border-l-2 border-accent/40 pl-2">
+          <select
+            value={status}
+            onChange={(event) => setStatus(event.target.value as ShelfStatus)}
+            className="w-full border-b border-border bg-transparent py-1 text-xs text-ink focus:border-ink focus:outline-none"
+          >
+            {SHELF_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {SHELF_STATUS_LABELS[s]}
+              </option>
+            ))}
+          </select>
+          <input
+            type="text"
+            value={annotation}
+            onChange={(event) => setAnnotation(event.target.value)}
+            placeholder="A short note (optional)"
+            className="w-full border-b border-border bg-transparent py-1 text-xs text-ink placeholder:text-muted focus:border-ink focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={submit}
+            disabled={isPending}
+            className="rounded-full bg-ink px-3 py-1 text-xs font-medium text-paper hover:bg-accent"
+          >
+            Add to shelf
+          </button>
+        </div>
       )}
     </div>
   );

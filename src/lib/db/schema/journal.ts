@@ -6,6 +6,15 @@ import { users } from "./users";
 // PRD §12.2
 export const journalStatusEnum = pgEnum("journal_status", ["DRAFT", "COMPLETE", "ARCHIVED"]);
 
+// Dec 2026 design brief's Notes filter categories.
+export const journalCategoryEnum = pgEnum("journal_category", [
+  "FAITH",
+  "WORK",
+  "CITIES",
+  "LITERATURE",
+  "TECHNOLOGY",
+]);
+
 export const journalEntries = pgTable("journal_entries", {
   id: idColumn(),
   userId: text("user_id")
@@ -19,6 +28,9 @@ export const journalEntries = pgTable("journal_entries", {
   journalDate: date("journal_date").notNull(),
   visibility: visibilityEnum("visibility").notNull().default("PRIVATE"),
   status: journalStatusEnum("status").notNull().default("DRAFT"),
+  // Nullable — a note shouldn't have to be filed under a category to
+  // publish it.
+  category: journalCategoryEnum("category"),
   ...timestamps,
 });
 

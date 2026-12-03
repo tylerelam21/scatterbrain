@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { getOwnerUser } from "@/lib/db/queries/users";
 import { listPublicBrainItems } from "@/lib/db/queries/brain";
@@ -53,9 +54,16 @@ export default async function CommonplacePage() {
       {hasPersonalDetails && (
         <section className="mt-10 space-y-8 border-y border-border py-8">
           <div>
-            <h2 className="text-xs tracking-wide text-muted uppercase">Currently on my shelf</h2>
+            <div className="flex items-baseline justify-between">
+              <h2 className="text-xs tracking-wide text-muted uppercase">Currently on my shelf</h2>
+              {shelf.length > 0 && (
+                <Link href="/commonplace/books" className="text-xs text-muted hover:text-ink">
+                  See full shelf →
+                </Link>
+              )}
+            </div>
             <div className="mt-3 flex flex-wrap items-start gap-4">
-              {shelf.map((book, i) => (
+              {shelf.map((book, i) => i < 6 && (
                 <div key={`${book.title}-${i}`} className="group relative w-20 shrink-0">
                   {book.coverImageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element -- external Open Library cover, not a static asset next/image can optimize
@@ -122,6 +130,14 @@ export default async function CommonplacePage() {
       )}
 
       {isOwner && <AddCommonplaceItemForm />}
+
+      {items.some((item) => item.type === "QUOTE") && (
+        <div className="mt-6 flex justify-end">
+          <Link href="/commonplace/quotes" className="text-xs text-muted hover:text-ink">
+            See all quotations →
+          </Link>
+        </div>
+      )}
 
       {items.length === 0 ? (
         <EmptyState

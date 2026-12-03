@@ -1,7 +1,7 @@
 import { and, desc, eq, ilike, inArray, or } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { journalEntries, journalEntryTags, tags } from "@/lib/db/schema";
-import type { JournalContent, JournalStatus } from "@/lib/journal/constants";
+import type { JournalCategory, JournalContent, JournalStatus } from "@/lib/journal/constants";
 import type { Visibility } from "@/lib/content/visibility";
 import { indexSearchDocument, removeSearchDocument } from "@/lib/search";
 
@@ -13,17 +13,24 @@ export interface JournalListFilters {
 
 // Public "Notes" — finished (COMPLETE), visibility=PUBLIC entries only,
 // for the new public-site Notes section and the homepage's "Recent Notes".
-export async function listPublicJournalEntries(userId: string, limit?: number) {
+// An optional category filters the /notes list (see the brief's Notes
+// filters); limit is only ever used unfiltered (the homepage strip).
+export async function listPublicJournalEntries(
+  userId: string,
+  limit?: number,
+  category?: JournalCategory,
+) {
+  const conditions = [
+    eq(journalEntries.userId, userId),
+    eq(journalEntries.visibility, "PUBLIC"),
+    eq(journalEntries.status, "COMPLETE"),
+  ];
+  if (category) conditions.push(eq(journalEntries.category, category));
+
   const query = db
     .select()
     .from(journalEntries)
-    .where(
-      and(
-        eq(journalEntries.userId, userId),
-        eq(journalEntries.visibility, "PUBLIC"),
-        eq(journalEntries.status, "COMPLETE"),
-      ),
-    )
+    .where(and(...conditions))
     .orderBy(desc(journalEntries.journalDate), desc(journalEntries.createdAt));
   return limit ? query.limit(limit) : query;
 }
@@ -70,6 +77,7 @@ export async function createJournalEntry(
     journalDate: string;
     contentJson: JournalContent;
     plainText: string;
+    category: JournalCategory | null;
   }> = {},
 ) {
   const today = new Date().toISOString().slice(0, 10);
@@ -81,6 +89,7 @@ export async function createJournalEntry(
       journalDate: input.journalDate ?? today,
       contentJson: input.contentJson ?? null,
       plainText: input.plainText ?? "",
+      category: input.category ?? null,
     })
     .returning();
   await indexSearchDocument({
@@ -103,6 +112,7 @@ export async function updateJournalEntry(
     journalDate: string;
     status: JournalStatus;
     visibility: Visibility;
+    category: JournalCategory | null;
   }>,
 ) {
   const [updated] = await db
