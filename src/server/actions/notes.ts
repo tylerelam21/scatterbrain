@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requireOwner } from "@/lib/auth/require-owner";
 import * as journalQueries from "@/lib/db/queries/journal";
 import { JOURNAL_CATEGORIES, type JournalCategory } from "@/lib/journal/constants";
+import { VISIBILITY_OPTIONS, type Visibility } from "@/lib/content/visibility";
 
 function parseCategory(raw: FormDataEntryValue | null): JournalCategory | null {
   const value = String(raw ?? "");
@@ -58,6 +59,18 @@ export async function updateNoteCategory(id: string, category: string) {
   });
   revalidatePath("/notes");
   revalidatePath(`/notes/${id}`);
+}
+
+// Takes a published note back without deleting it — the owner's /notes
+// view (listJournalEntriesForOwner) still shows it, badged, so it isn't
+// lost, just no longer public.
+export async function updateNoteVisibility(id: string, visibility: string) {
+  const owner = await requireOwner();
+  if (!(VISIBILITY_OPTIONS as readonly string[]).includes(visibility)) return;
+  await journalQueries.updateJournalEntry(owner.id, id, { visibility: visibility as Visibility });
+  revalidatePath("/notes");
+  revalidatePath(`/notes/${id}`);
+  revalidatePath("/");
 }
 
 export async function deleteNote(id: string) {

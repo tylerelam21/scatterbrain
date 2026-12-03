@@ -77,6 +77,18 @@ export async function listPublicBrainItems(userId: string) {
     .orderBy(desc(brainItems.createdAt));
 }
 
+// The owner's own view of the main Commonplace page — unlike
+// listPublicBrainItems, this includes PRIVATE/UNLISTED items too, so an
+// "unpublished" item (see updateCommonplaceItemVisibility) stays visible
+// to the owner for re-publishing instead of silently disappearing.
+export async function listBrainItemsForOwner(userId: string) {
+  return db
+    .select()
+    .from(brainItems)
+    .where(and(eq(brainItems.userId, userId), eq(brainItems.archived, false)))
+    .orderBy(desc(brainItems.createdAt));
+}
+
 export async function getBrainItemById(userId: string, id: string) {
   return db.query.brainItems.findFirst({
     where: and(eq(brainItems.id, id), eq(brainItems.userId, userId)),

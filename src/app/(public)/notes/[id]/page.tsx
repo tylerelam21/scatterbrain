@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getOwnerUser } from "@/lib/db/queries/users";
 import { getJournalEntryById } from "@/lib/db/queries/journal";
-import { updateNoteField, deleteNote } from "@/server/actions/notes";
+import { updateNoteField, updateNoteVisibility, deleteNote } from "@/server/actions/notes";
 import { InlineEditable } from "@/components/home/inline-editable";
 import { NoteCategorySelect } from "@/components/notes/note-category-select";
 import { JOURNAL_CATEGORY_LABELS, type JournalCategory } from "@/lib/journal/constants";
@@ -25,11 +25,20 @@ export default async function NotePage({ params }: { params: Promise<{ id: strin
           ← All notes
         </Link>
         {isOwner && (
-          <form action={deleteNote.bind(null, entry.id)}>
-            <button type="submit" className="text-xs text-muted hover:text-ink">
-              Delete
-            </button>
-          </form>
+          <div className="flex items-center gap-4">
+            <form
+              action={updateNoteVisibility.bind(null, entry.id, entry.visibility === "PUBLIC" ? "PRIVATE" : "PUBLIC")}
+            >
+              <button type="submit" className="text-xs text-muted hover:text-ink">
+                {entry.visibility === "PUBLIC" ? "Unpublish" : "Publish"}
+              </button>
+            </form>
+            <form action={deleteNote.bind(null, entry.id)}>
+              <button type="submit" className="text-xs text-muted hover:text-ink">
+                Delete
+              </button>
+            </form>
+          </div>
         )}
       </div>
 
@@ -41,6 +50,7 @@ export default async function NotePage({ params }: { params: Promise<{ id: strin
             year: "numeric",
           })}
         </span>
+        {isOwner && entry.visibility !== "PUBLIC" && <span>Unpublished</span>}
         {isOwner ? (
           <NoteCategorySelect id={entry.id} category={entry.category} />
         ) : (

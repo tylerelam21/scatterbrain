@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { getOwnerUser } from "@/lib/db/queries/users";
-import { listPublicJournalEntries } from "@/lib/db/queries/journal";
+import { listJournalEntriesForOwner, listPublicJournalEntries } from "@/lib/db/queries/journal";
 import { createNote } from "@/server/actions/notes";
 import { EmptyState } from "@/components/empty-state";
 import { JOURNAL_CATEGORIES, JOURNAL_CATEGORY_LABELS, type JournalCategory } from "@/lib/journal/constants";
@@ -25,12 +25,12 @@ export default async function NotesPage({ searchParams }: NotesPageProps) {
     : undefined;
 
   const owner = await getOwnerUser();
-  const [notes, allNotes] = owner
-    ? await Promise.all([
-        listPublicJournalEntries(owner.id, undefined, activeCategory),
-        listPublicJournalEntries(owner.id),
-      ])
-    : [[], []];
+  const allNotes = owner
+    ? isOwner
+      ? await listJournalEntriesForOwner(owner.id)
+      : await listPublicJournalEntries(owner.id)
+    : [];
+  const notes = activeCategory ? allNotes.filter((n) => n.category === activeCategory) : allNotes;
 
   const categoriesPresent = [
     ...new Set(allNotes.map((n) => n.category).filter(Boolean)),
@@ -114,7 +114,14 @@ export default async function NotesPage({ searchParams }: NotesPageProps) {
           {notes.map((note) => (
             <Link key={note.id} href={`/notes/${note.id}`} className="block py-6">
               <div className="flex items-baseline justify-between gap-4">
-                <p className="text-lg text-ink">{note.title || "Untitled"}</p>
+                <p className="text-lg text-ink">
+                  {note.title || "Untitled"}
+                  {isOwner && note.visibility !== "PUBLIC" && (
+                    <span className="ml-2 text-xs font-normal text-muted">
+                      · {note.status === "COMPLETE" ? "Unpublished" : "Draft"}
+                    </span>
+                  )}
+                </p>
                 <span className="shrink-0 text-xs text-muted">
                   {new Date(note.journalDate).toLocaleDateString(undefined, {
                     month: "short",

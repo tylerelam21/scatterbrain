@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { getOwnerUser } from "@/lib/db/queries/users";
-import { listPublicBrainItems } from "@/lib/db/queries/brain";
+import { listBrainItemsForOwner, listPublicBrainItems } from "@/lib/db/queries/brain";
 import { getAppSettings } from "@/lib/db/queries/settings";
 import { SITE_CONTENT_KEYS } from "@/lib/site/content-keys";
 import { getShelfBooks, removeShelfBook, setSiteContentField } from "@/server/actions/site";
-import { removeCommonplaceItem } from "@/server/actions/commonplace";
+import { removeCommonplaceItem, updateCommonplaceItemVisibility } from "@/server/actions/commonplace";
 import { InlineEditable } from "@/components/home/inline-editable";
 import { AddShelfBookForm } from "@/components/commonplace/add-shelf-book-form";
 import { AddCommonplaceItemForm } from "@/components/commonplace/add-item-form";
@@ -35,7 +35,7 @@ export default async function CommonplacePage() {
 
   const [items, shelf, content] = owner
     ? await Promise.all([
-        listPublicBrainItems(owner.id),
+        isOwner ? listBrainItemsForOwner(owner.id) : listPublicBrainItems(owner.id),
         getShelfBooks(owner.id),
         getAppSettings(owner.id, [...SITE_CONTENT_KEYS]),
       ])
@@ -170,18 +170,39 @@ export default async function CommonplacePage() {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-4">
-                    <p className="text-ink">{item.content}</p>
+                    <p className="text-ink">
+                      {item.content}
+                      {isOwner && item.visibility !== "PUBLIC" && (
+                        <span className="ml-2 text-xs font-normal text-muted">· Unpublished</span>
+                      )}
+                    </p>
                     <span className="flex shrink-0 items-center gap-3 text-xs text-muted">
                       {TYPE_LABELS[item.type as BrainItemType] ?? item.type}
                       {isOwner && (
-                        <form action={removeCommonplaceItem.bind(null, item.id)}>
-                          <button
-                            type="submit"
-                            className="opacity-0 transition-opacity group-hover:opacity-100 hover:text-ink"
+                        <>
+                          <form
+                            action={updateCommonplaceItemVisibility.bind(
+                              null,
+                              item.id,
+                              item.visibility === "PUBLIC" ? "PRIVATE" : "PUBLIC",
+                            )}
                           >
-                            Remove
-                          </button>
-                        </form>
+                            <button
+                              type="submit"
+                              className="opacity-0 transition-opacity group-hover:opacity-100 hover:text-ink"
+                            >
+                              {item.visibility === "PUBLIC" ? "Unpublish" : "Publish"}
+                            </button>
+                          </form>
+                          <form action={removeCommonplaceItem.bind(null, item.id)}>
+                            <button
+                              type="submit"
+                              className="opacity-0 transition-opacity group-hover:opacity-100 hover:text-ink"
+                            >
+                              Remove
+                            </button>
+                          </form>
+                        </>
                       )}
                     </span>
                   </div>

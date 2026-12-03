@@ -1,15 +1,9 @@
-import { and, desc, eq, ilike, inArray, or } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
-import { journalEntries, journalEntryTags, tags } from "@/lib/db/schema";
+import { journalEntries } from "@/lib/db/schema";
 import type { JournalCategory, JournalContent, JournalStatus } from "@/lib/journal/constants";
 import type { Visibility } from "@/lib/content/visibility";
 import { indexSearchDocument, removeSearchDocument } from "@/lib/search";
-
-export interface JournalListFilters {
-  q?: string;
-  tag?: string;
-  status?: JournalStatus;
-}
 
 // Public "Notes" — finished (COMPLETE), visibility=PUBLIC entries only,
 // for the new public-site Notes section and the homepage's "Recent Notes".
@@ -35,32 +29,15 @@ export async function listPublicJournalEntries(
   return limit ? query.limit(limit) : query;
 }
 
-// PRD §12.3 — chronological timeline, newest first; search + tags.
-export async function listJournalEntries(userId: string, filters: JournalListFilters) {
-  const conditions = [eq(journalEntries.userId, userId)];
-
-  if (filters.status) {
-    conditions.push(eq(journalEntries.status, filters.status));
-  }
-  if (filters.q) {
-    const pattern = `%${filters.q}%`;
-    conditions.push(
-      or(ilike(journalEntries.plainText, pattern), ilike(journalEntries.title, pattern))!,
-    );
-  }
-  if (filters.tag) {
-    const taggedEntryIds = db
-      .select({ id: journalEntryTags.journalEntryId })
-      .from(journalEntryTags)
-      .innerJoin(tags, eq(tags.id, journalEntryTags.tagId))
-      .where(and(eq(tags.userId, userId), eq(tags.name, filters.tag)));
-    conditions.push(inArray(journalEntries.id, taggedEntryIds));
-  }
-
+// The owner's own view of the /notes page — unlike listPublicJournalEntries,
+// this includes drafts and unpublished (non-PUBLIC) entries, so a note the
+// owner takes back (see notes.ts's updateNoteVisibility) stays visible to
+// them for re-publishing instead of silently disappearing.
+export async function listJournalEntriesForOwner(userId: string) {
   return db
     .select()
     .from(journalEntries)
-    .where(and(...conditions))
+    .where(eq(journalEntries.userId, userId))
     .orderBy(desc(journalEntries.journalDate), desc(journalEntries.createdAt));
 }
 
