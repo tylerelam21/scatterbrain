@@ -43,7 +43,7 @@ export default async function WorkPage() {
 
       {projects.length === 0 ? (
         <EmptyState
-          message="No projects published yet."
+          message="Nothing here yet."
           ownerMessage="No projects yet. Start one with New project, or import one from GitHub."
           isOwner={isOwner}
           links={[{ href: "/about", label: "Read about me" }, { href: "/notes", label: "Browse notes" }]}

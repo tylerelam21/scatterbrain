@@ -22,7 +22,7 @@ export default async function QuotesPage() {
       </Link>
 
       <h1 className="font-display mt-6 text-3xl text-ink">Quotations</h1>
-      <p className="mt-2 text-sm text-muted">Passages and lines worth keeping, as written.</p>
+      <p className="mt-2 text-sm text-muted">Lines I didn&rsquo;t want to forget, word for word.</p>
 
       {quotes.length === 0 ? (
         <EmptyState

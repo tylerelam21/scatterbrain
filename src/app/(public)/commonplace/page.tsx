@@ -48,7 +48,7 @@ export default async function CommonplacePage() {
     <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
       <h1 className="font-display text-3xl text-ink">Commonplace</h1>
       <p className="mt-2 text-sm text-muted">
-        Books, quotations, music, films, organizations, and ideas worth keeping.
+        Things worth keeping — mostly books and quotes, occasionally everything else.
       </p>
 
       {hasPersonalDetails && (
@@ -141,7 +141,7 @@ export default async function CommonplacePage() {
 
       {items.length === 0 ? (
         <EmptyState
-          message="Nothing saved here yet."
+          message="Empty for now."
           ownerMessage="Nothing saved yet. Add your first thought, quote or link above."
           isOwner={isOwner}
           links={[{ href: "/about", label: "Read about me" }, { href: "/notes", label: "Browse notes" }]}

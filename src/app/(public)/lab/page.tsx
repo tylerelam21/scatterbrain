@@ -28,11 +28,11 @@ export default async function LabPage() {
           </form>
         )}
       </div>
-      <p className="mt-2 text-sm text-muted">Experiments, prototypes, and unfinished concepts.</p>
+      <p className="mt-2 text-sm text-muted">Things I started to see if they&rsquo;d work. Most didn&rsquo;t go further than this.</p>
 
       {projects.length === 0 ? (
         <EmptyState
-          message="No experiments here yet."
+          message="Nothing's made it here yet."
           ownerMessage="No experiments yet. Start one with New experiment."
           isOwner={isOwner}
           links={[{ href: "/about", label: "Read about me" }, { href: "/work", label: "See my work" }]}

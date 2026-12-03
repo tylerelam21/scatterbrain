@@ -40,7 +40,7 @@ export default async function NotesPage({ searchParams }: NotesPageProps) {
     <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
       <h1 className="font-display text-3xl text-ink">Notes</h1>
       <p className="mt-2 text-sm text-muted">
-        Essays, observations, and unfinished thoughts — no pressure to publish on a schedule.
+        Longer thoughts, published whenever they&rsquo;re actually done. No schedule.
       </p>
 
       {isOwner && (
@@ -104,7 +104,7 @@ export default async function NotesPage({ searchParams }: NotesPageProps) {
 
       {notes.length === 0 ? (
         <EmptyState
-          message="No notes published yet."
+          message="Nothing published here yet."
           ownerMessage="No published notes yet. Write your first one above."
           isOwner={isOwner}
           links={[{ href: "/about", label: "Read about me" }, { href: "/work", label: "See my work" }]}

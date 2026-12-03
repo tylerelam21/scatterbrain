@@ -23,12 +23,12 @@ export default async function BooksPage() {
 
       <h1 className="font-display mt-6 text-3xl text-ink">The shelf</h1>
       <p className="mt-2 text-sm text-muted">
-        What I&rsquo;m reading, what I&rsquo;ve read, and what&rsquo;s worth coming back to.
+        Reading, read, and a few I keep meaning to reread.
       </p>
 
       {shelf.length === 0 ? (
         <EmptyState
-          message="Nothing on the shelf yet."
+          message="The shelf's empty right now."
           ownerMessage="Nothing on the shelf yet — add a book from the Commonplace page."
           isOwner={isOwner}
           links={[{ href: "/commonplace", label: "Back to Commonplace" }]}

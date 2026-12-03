@@ -6,8 +6,7 @@ import { updateNowPage } from "@/server/actions/site";
 import { InlineEditable } from "@/components/home/inline-editable";
 import { EmptyState } from "@/components/empty-state";
 
-const NOW_PLACEHOLDER =
-  "What you're currently working on, reading, learning, and exploring — a periodically updated snapshot, not a polished update.";
+const NOW_PLACEHOLDER = "What's actually going on right now. Update it when something changes, not on a schedule.";
 
 // The classic "/now page" — a single owner-editable block, deliberately
 // lighter-weight than Notes or Commonplace. No AI, no structured fields,
