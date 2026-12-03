@@ -97,7 +97,7 @@ export default async function ProjectPage({ params, searchParams }: ProjectPageP
           // eslint-disable-next-line @next/next/no-img-element -- authorized, dynamically-owned photo served through /api/photos/[id]
           <img
             src={`/api/photos/${project.heroImageId}`}
-            alt=""
+            alt={project.title}
             className="mt-6 block aspect-[16/9] w-full rounded-lg object-cover"
             style={{ boxShadow: "var(--note-shadow)" }}
           />

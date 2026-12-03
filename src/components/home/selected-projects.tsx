@@ -34,7 +34,7 @@ export function SelectedProjects({
 
   return (
     <section className="mt-16 border-t border-border pt-8">
-      <p className="text-xs tracking-[0.15em] text-muted uppercase">01 / From the workshop</p>
+      <h2 className="text-xs tracking-[0.15em] text-muted uppercase">01 / From the workshop</h2>
 
       {projects.length === 0 ? (
         <p className="mt-6 text-sm text-muted">Nothing marked Featured yet.</p>
@@ -49,14 +49,14 @@ export function SelectedProjects({
                   // eslint-disable-next-line @next/next/no-img-element -- static editorial illustration, not a photo next/image needs to optimize
                   <img
                     src={illustratedCover}
-                    alt=""
+                    alt={project.title}
                     className="aspect-[16/9] w-full rounded-lg object-cover"
                   />
                 ) : project.heroImageId ? (
                   // eslint-disable-next-line @next/next/no-img-element -- authorized, dynamically-owned photo served through /api/photos/[id]
                   <img
                     src={`/api/photos/${project.heroImageId}`}
-                    alt=""
+                    alt={project.title}
                     className="aspect-[16/9] w-full rounded-lg object-cover"
                   />
                 ) : (

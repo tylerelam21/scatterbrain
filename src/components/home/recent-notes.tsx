@@ -13,7 +13,7 @@ export function RecentNotes({ notes }: { notes: RecentNote[] }) {
 
   return (
     <section className="mt-16 border-t border-border pt-8">
-      <p className="text-xs tracking-[0.15em] text-muted uppercase">02 / From the notebook</p>
+      <h2 className="text-xs tracking-[0.15em] text-muted uppercase">02 / From the notebook</h2>
       <div className="mt-2 divide-y divide-border">
         {notes.map((note) => (
           <Link

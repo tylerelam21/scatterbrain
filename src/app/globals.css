@@ -106,62 +106,17 @@ body {
   animation: qc-fade-out 2s ease forwards;
 }
 
-/* Home's brain map — a static illustration (public/brain/brain-map.webp)
-   with invisible, percent-positioned link overlays per lobe. Each overlay
-   gets a soft glow in its own --region-color on hover/focus, since the
-   artwork itself can't repaint per lobe the way the old inline-SVG
-   version could. */
-.brain-map .brain-region-hit {
-  transition: box-shadow 150ms ease, background-color 150ms ease;
-}
-
-.brain-map .brain-region-hit:hover,
-.brain-map .brain-region-hit:focus-visible {
-  background-color: color-mix(in srgb, var(--region-color) 12%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--region-color) 55%, transparent);
-  outline: none;
-}
-
-/* Studio's pegboard header — same overlay-link technique as the brain map:
-   invisible hit areas over a static image, each tinting in its own
-   --pegboard-color on hover/focus and surfacing a small label pill. */
-.pegboard-header .pegboard-hit {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 0.6rem;
-  background-color: transparent;
-  box-shadow: 0 0 0 0 transparent;
-  text-decoration: none;
-  transition: background-color 150ms ease, box-shadow 150ms ease;
-}
-
-.pegboard-header .pegboard-hit:hover,
-.pegboard-header .pegboard-hit:focus-visible {
-  background-color: color-mix(in srgb, var(--pegboard-color) 14%, transparent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pegboard-color) 55%, transparent);
-  outline: none;
-}
-
-.pegboard-header .pegboard-hit-label {
-  font-family: var(--font-hand);
-  font-size: 0.95rem;
-  color: var(--pegboard-color);
-  background: var(--paper);
-  padding: 0.15rem 0.7rem;
-  border-radius: 999px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 150ms ease, transform 150ms ease;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.pegboard-header .pegboard-hit:hover .pegboard-hit-label,
-.pegboard-header .pegboard-hit:focus-visible .pegboard-hit-label {
-  opacity: 1;
-  transform: translateY(0);
+/* Visible keyboard focus everywhere. A lot of inputs/selects across the
+   site turn off Tailwind's default ring via focus:outline-none in favor
+   of a border-color change that, on its own, doesn't meet WCAG 2.4.7 for
+   every element (buttons/links with outline-none and no replacement at
+   all have none whatsoever). This sits outside any @layer, so — per CSS
+   cascade-layer rules — it overrides Tailwind's layered utilities
+   (including `outline: ... transparent` from outline-none) regardless of
+   selector specificity, without having to touch every component. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* PRD §12.1 — distraction-free journal editor styling, using our own
