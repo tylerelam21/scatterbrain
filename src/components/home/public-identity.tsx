@@ -4,7 +4,7 @@ import { setSiteContentField } from "@/server/actions/site";
 import { HomeDoodle } from "./home-doodle";
 
 export const HERO_INTRO_DEFAULT =
-  "I'm Tyler. I live in Atlanta, enjoy making useful things, and spend a good deal of time thinking about faith, work, and the places we call home.";
+  "I'm Tyler — I live in Atlanta, I like building things, and I think about faith and work more than is probably normal.";
 
 interface PublicIdentityProps {
   intro: string;

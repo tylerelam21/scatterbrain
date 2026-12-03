@@ -110,7 +110,7 @@ export default async function CommonplacePage() {
                   value={content["commonplace.listening"] || ""}
                   editable={isOwner}
                   onSave={setSiteContentField.bind(null, "commonplace.listening")}
-                  placeholder="Pinegrove, Hiss Golden Messenger, NPR's Tiny Desk…"
+                  placeholder="Pinegrove, The Rest Is History, The Daily Brew…"
                 />
               </div>
             </div>

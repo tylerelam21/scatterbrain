@@ -6,13 +6,13 @@ import { setSiteContentField } from "@/server/actions/site";
 import { InlineEditable } from "@/components/home/inline-editable";
 
 const ABOUT_TAGLINE_DEFAULT = "There and back again.";
-const ABOUT_BODY_DEFAULT = `I grew up around Alpharetta and Johns Creek, studied Management Information Systems and International Business at UGA in Athens, and started my career in consulting at EY. From there I moved through sales, project management, field leadership, and operational improvement — eventually landing at Terminus Painting, where I spent a formative year learning how a growing business actually works from the inside.
+const ABOUT_BODY_DEFAULT = `I grew up around Alpharetta and Johns Creek, studied Management Information Systems and International Business at UGA in Athens, and started my career in consulting at EY. From there it was sales, project management, field leadership, and operational improvement, until I landed at Terminus Painting for what turned into a formative year.
 
-I'm drawn to building — identifying a gap, a clumsy process, something nobody's bothered to fix — more than climbing toward a title. At Terminus I managed painting crews and built internal software for job costing; outside of work I've started more side projects than I can count. The thread running through all of it is less "operations guy" or "software engineer" and more just: someone who likes making useful things.
+I managed painting crews and built the internal software for job costing — not because anyone hired a developer, just because the spreadsheet everyone was using was broken and nobody had gotten around to fixing it. I've started more side projects than I can count since then. Most of them go nowhere. That's fine.
 
-My Christian faith shapes how I think about work, vocation, and what's actually worth building. I help lead a men's Bible study, and on Monday nights a group of friends and I meet as "the Dinklings" — a joking nod to Tolkien and Lewis's own Inklings — to dig into whatever spiritual, political, or social question is on the table that week. Tim Keller and N.T. Wright sit on my shelf alongside C.S. Lewis, Wendell Berry, Flannery O'Connor, Jane Austen, George Eliot, and Tolkien — Rohan's poetry especially stays with me.
+My Christian faith shapes how I think about work, vocation, and what's worth building, more than I'm usually able to explain cleanly. I help lead a men's Bible study, and on Monday nights a group of friends and I meet as "the Dinklings" — a joking nod to Tolkien and Lewis's own Inklings — to argue about whatever spiritual, political, or social question is on the table that week. Tim Keller and N.T. Wright sit on my shelf alongside C.S. Lewis, Wendell Berry, Flannery O'Connor, Jane Austen, George Eliot, and Tolkien — Rohan's poetry especially stays with me.
 
-I'm fond of Atlanta, Virginia-Highland especially, and genuinely care about its neighborhoods, its history, and what makes a city feel like somewhere rather than anywhere. I'm also fluent in Spanish and care about immigrant communities and cross-cultural life — not as a professional specialty, just as something that's shaped how I see the world. This site is where all of that lives in one place — not a résumé, just an honest record of what I'm building, reading, and thinking about. If any of it resonates, say hello.`;
+I'm fond of Atlanta, Virginia-Highland especially, and I care more than is strictly useful about what makes a city feel like somewhere instead of anywhere. I'm also fluent in Spanish, which has shaped how I see the world more than anything I studied in school. Say hello if any of this sounds like something worth talking about.`;
 
 const JOURNEY_STOPS = [
   { place: "Alpharetta", note: "Growing up" },
@@ -21,10 +21,10 @@ const JOURNEY_STOPS = [
 ];
 
 const WHAT_MATTERS = [
-  { title: "Faith & formation", body: "Christianity, Scripture, theology, and the life of the church." },
-  { title: "Work & craftsmanship", body: "Good work, useful businesses, and building things that last." },
-  { title: "Place & belonging", body: "Atlanta, neighborhoods, immigration, and community." },
-  { title: "The examined life", body: "Literature, history, philosophy, and good conversation." },
+  { title: "Faith & formation", body: "Scripture, church history, and the arguments I keep having with the Dinklings about both." },
+  { title: "Work & craftsmanship", body: "Fixing the broken spreadsheet nobody else wanted to touch." },
+  { title: "Place & belonging", body: "Atlanta's neighborhoods, and the parts of it most people drive past." },
+  { title: "The examined life", body: "Tolkien, political arguments I probably shouldn't start, and whatever book I'm behind on." },
 ];
 
 // Real content — drafted from Tyler's own brand brief, his to edit

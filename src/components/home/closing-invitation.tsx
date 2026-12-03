@@ -1,7 +1,7 @@
 import { InlineEditable } from "./inline-editable";
 import { setSiteContentField } from "@/server/actions/site";
 
-const INVITATION_DEFAULT = "If you're working on something interesting, I'd love to hear about it.";
+const INVITATION_DEFAULT = "I like hearing about what other people are working on more than I probably should.";
 
 interface ClosingInvitationProps {
   bio: string;
