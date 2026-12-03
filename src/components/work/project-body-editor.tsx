@@ -59,7 +59,7 @@ export function ProjectBodyEditor({ id, slug, initialContent }: ProjectBodyEdito
       StarterKit,
       Image,
       Placeholder.configure({
-        placeholder: "Problem, approach, architecture, lessons — whatever this project needs…",
+        placeholder: "Problem, approach, architecture, lessons. Whatever this project needs…",
       }),
     ],
     content: initialContent ?? undefined,
@@ -76,7 +76,7 @@ export function ProjectBodyEditor({ id, slug, initialContent }: ProjectBodyEdito
           : status === "saved"
             ? "Saved."
             : status === "error"
-              ? "Couldn't save — check your connection."
+              ? "Couldn't save. Check your connection."
               : ""}
       </p>
     </div>

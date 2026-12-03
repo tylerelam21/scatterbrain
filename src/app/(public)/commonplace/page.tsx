@@ -48,7 +48,7 @@ export default async function CommonplacePage() {
     <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
       <h1 className="font-display text-3xl text-ink">Commonplace</h1>
       <p className="mt-2 text-sm text-muted">
-        Things worth keeping — mostly books and quotes, occasionally everything else.
+        Things worth keeping. Mostly books and quotes, occasionally everything else.
       </p>
 
       {hasPersonalDetails && (

@@ -7,7 +7,7 @@ export default function NotFound() {
       <DoorMark aria-hidden className="h-16 w-auto text-accent opacity-70" />
       <h1 className="font-display mt-6 text-3xl tracking-tight text-ink">Nothing here.</h1>
       <p className="mt-3 max-w-sm text-muted">
-        Whatever you were looking for isn&rsquo;t at this address anymore — or never was.
+        Whatever you were looking for isn&rsquo;t at this address anymore. Maybe it never was.
       </p>
       <Link
         href="/"

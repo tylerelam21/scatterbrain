@@ -117,7 +117,7 @@ export function GithubImportPanel({ initialUsername }: { initialUsername: string
 
       {repos &&
         (repos.length === 0 ? (
-          <p className="mt-4 text-xs text-muted">No new repos found — everything&rsquo;s already imported.</p>
+          <p className="mt-4 text-xs text-muted">No new repos found. Everything&rsquo;s already imported.</p>
         ) : (
           <>
             <ul className="mt-4 max-h-80 divide-y divide-border overflow-y-auto">
@@ -150,7 +150,7 @@ export function GithubImportPanel({ initialUsername }: { initialUsername: string
               {status === "importing" ? "Importing…" : `Import ${selected.size || ""} selected`.trim()}
             </button>
             <p className="mt-2 text-[11px] text-muted">
-              Imported as private drafts — review and publish each one from its own page.
+              Imported as private drafts. Review and publish each one from its own page.
             </p>
           </>
         ))}

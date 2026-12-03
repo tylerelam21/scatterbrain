@@ -33,7 +33,7 @@ const kalam = Kalam({
 
 export const metadata: Metadata = {
   title: "tyler elam.",
-  description: "Tyler Elam — builder, writer, and curious generalist based in Atlanta.",
+  description: "Tyler Elam. Builder and writer based in Atlanta.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

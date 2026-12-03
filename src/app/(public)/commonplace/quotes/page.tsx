@@ -27,7 +27,7 @@ export default async function QuotesPage() {
       {quotes.length === 0 ? (
         <EmptyState
           message="No quotes saved yet."
-          ownerMessage="No quotes yet — add one from the Commonplace page (type “Quote”)."
+          ownerMessage="No quotes yet. Add one from the Commonplace page (type “Quote”)."
           isOwner={isOwner}
           links={[{ href: "/commonplace", label: "Back to Commonplace" }]}
         />

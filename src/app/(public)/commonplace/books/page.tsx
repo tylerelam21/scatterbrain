@@ -29,7 +29,7 @@ export default async function BooksPage() {
       {shelf.length === 0 ? (
         <EmptyState
           message="The shelf's empty right now."
-          ownerMessage="Nothing on the shelf yet — add a book from the Commonplace page."
+          ownerMessage="Nothing on the shelf yet. Add a book from the Commonplace page."
           isOwner={isOwner}
           links={[{ href: "/commonplace", label: "Back to Commonplace" }]}
         />
