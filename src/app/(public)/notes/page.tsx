@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatCalendarDate } from "@/lib/format/calendar-date";
 import { auth } from "@/lib/auth";
 import { getOwnerUser } from "@/lib/db/queries/users";
 import { listJournalEntriesForOwner, listPublicJournalEntries } from "@/lib/db/queries/journal";
@@ -123,11 +124,7 @@ export default async function NotesPage({ searchParams }: NotesPageProps) {
                   )}
                 </p>
                 <span className="shrink-0 text-xs text-muted">
-                  {new Date(note.journalDate).toLocaleDateString(undefined, {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
+                  {formatCalendarDate(note.journalDate, { month: "short", day: "numeric", year: "numeric" })}
                 </span>
               </div>
               {note.category && (
