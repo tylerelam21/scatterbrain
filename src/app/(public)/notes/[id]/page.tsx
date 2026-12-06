@@ -3,7 +3,7 @@ import { formatCalendarDate } from "@/lib/format/calendar-date";
 import { notFound } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getOwnerUser } from "@/lib/db/queries/users";
-import { getJournalEntryById } from "@/lib/db/queries/journal";
+import { getJournalEntryById, listPublicJournalEntries } from "@/lib/db/queries/journal";
 import { updateNoteField, updateNoteVisibility, deleteNote } from "@/server/actions/notes";
 import { InlineEditable } from "@/components/home/inline-editable";
 import { NoteCategorySelect } from "@/components/notes/note-category-select";
@@ -18,6 +18,15 @@ export default async function NotePage({ params }: { params: Promise<{ id: strin
   const entry = owner ? await getJournalEntryById(owner.id, id) : null;
   if (!entry) notFound();
   if (!isOwner && (entry.visibility !== "PUBLIC" || entry.status !== "COMPLETE")) notFound();
+
+  // Newer/older reuse the exact ordering of the public /notes list (newest
+  // first), the same way case studies link to the next project. Drafts and
+  // unpublished notes aren't in that list, so they get no links.
+  const siblings = owner ? await listPublicJournalEntries(owner.id) : [];
+  const currentIndex = siblings.findIndex((n) => n.id === entry.id);
+  const newerNote = currentIndex > 0 ? siblings[currentIndex - 1] : null;
+  const olderNote =
+    currentIndex >= 0 && currentIndex < siblings.length - 1 ? siblings[currentIndex + 1] : null;
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-16">
@@ -91,6 +100,36 @@ export default async function NotePage({ params }: { params: Promise<{ id: strin
             ))
         )}
       </div>
+
+      {(newerNote || olderNote) && (
+        <nav
+          aria-label="More notes"
+          className="mt-24 grid grid-cols-2 gap-6 border-t border-border pt-6 text-sm"
+        >
+          {newerNote ? (
+            <Link href={`/notes/${newerNote.id}`} rel="prev" className="group block min-w-0 py-3">
+              <span className="block text-xs text-muted group-hover:text-ink">← Newer</span>
+              <span className="mt-1 block text-ink group-hover:underline">
+                {newerNote.title || "Untitled"}
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {olderNote && (
+            <Link
+              href={`/notes/${olderNote.id}`}
+              rel="next"
+              className="group block min-w-0 py-3 text-right"
+            >
+              <span className="block text-xs text-muted group-hover:text-ink">Older →</span>
+              <span className="mt-1 block text-ink group-hover:underline">
+                {olderNote.title || "Untitled"}
+              </span>
+            </Link>
+          )}
+        </nav>
+      )}
     </main>
   );
 }
