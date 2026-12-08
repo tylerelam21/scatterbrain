@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { InlineEditable } from "./inline-editable";
 import { setSiteContentField } from "@/server/actions/site";
+import { LivingIllustration } from "./living-illustration";
 
 export const HERO_INTRO_DEFAULT =
   "I'm Tyler. I live in Atlanta, I like building things, and I think about faith and work more than is probably normal.";
@@ -12,16 +12,18 @@ interface PublicIdentityProps {
 }
 
 // The hero — a three-line statement headline with the last line in the
-// accent olive italic, a short intro, and a small line-art illustration
-// (not a photo) anchoring the page, per the Dec 2026 design brief's split
-// hero. An uploaded hero photo never actually rendered here successfully
+// accent olive italic, a short intro, and a line-art illustration (not a
+// photo) anchoring the page, per the Dec 2026 design brief's split hero.
+// An uploaded hero photo never actually rendered here successfully
 // (blocked by a storage CORS issue the whole time it existed), so this
 // replaces that slot rather than sitting alongside it. The illustration
-// itself (public/home/house-illustration.webp) is a commissioned line-art
-// drawing of Tyler's actual house.
+// itself (public/home/house-illustration-vignette.png) is a commissioned
+// line-art drawing of Tyler's actual house, with a transparent background
+// so it reads as printed on the page rather than a framed photo — no
+// card, border, or shadow around it.
 export function PublicIdentity({ intro, editable }: PublicIdentityProps) {
   return (
-    <div className="grid grid-cols-1 gap-10 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-12">
+    <div className="grid grid-cols-1 items-center gap-14 sm:grid-cols-[1.1fr_0.9fr] sm:gap-16">
       <div>
         <p className="text-xs font-medium tracking-[0.2em] text-muted uppercase">Atlanta, Georgia</p>
 
@@ -55,15 +57,18 @@ export function PublicIdentity({ intro, editable }: PublicIdentityProps) {
         </div>
       </div>
 
-      <Image
-        src="/home/house-illustration.webp"
-        alt="A line-art illustration of Tyler's house"
-        width={1536}
-        height={1024}
-        priority
-        className="mx-auto h-auto w-[260px] shrink-0 rounded-sm sm:mx-0 sm:w-[340px]"
-        style={{ boxShadow: "var(--note-shadow)" }}
-      />
+      <div className="mx-auto w-[260px] sm:mx-0 sm:w-full sm:max-w-[420px]">
+        <LivingIllustration
+          src="/home/house-illustration-vignette.png"
+          alt="A line-art illustration of Tyler's house"
+          width={900}
+          height={480}
+          priority
+        />
+        <p className="mt-6 text-center text-[11px] tracking-[0.25em] text-olive/80 uppercase">
+          A place in the world.
+        </p>
+      </div>
     </div>
   );
 }

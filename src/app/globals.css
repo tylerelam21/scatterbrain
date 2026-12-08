@@ -74,6 +74,30 @@
     0 6px 28px rgba(243, 221, 143, 0.14), 2px 6px 14px rgba(0, 0, 0, 0.55);
 }
 
+/* LivingIllustration (home-page house art) — transparent line-art PNG
+   meant to look printed directly onto the page. Dark mode doesn't swap
+   assets: it hides the original raster and reveals a same-shape CSS mask
+   filled with the dark palette's lighter sage olive, so the artwork
+   recolors instead of simply inverting. */
+.living-illustration-mask {
+  display: none;
+  background-color: var(--olive);
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+
+:root[data-theme="dark"] .living-illustration-image {
+  display: none;
+}
+
+:root[data-theme="dark"] .living-illustration-mask {
+  display: block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
