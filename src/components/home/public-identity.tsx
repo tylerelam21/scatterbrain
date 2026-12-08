@@ -57,7 +57,7 @@ export function PublicIdentity({ intro, editable }: PublicIdentityProps) {
         </div>
       </div>
 
-      <div className="mx-auto w-[260px] sm:mx-0 sm:w-full sm:max-w-[420px]">
+      <div className="mx-auto w-[280px] sm:mx-0 sm:w-full sm:max-w-[520px]">
         <LivingIllustration
           src="/home/house-illustration-vignette.png"
           alt="A line-art illustration of Tyler's house"
