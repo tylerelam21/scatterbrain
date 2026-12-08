@@ -24,7 +24,7 @@ export function AboutTeaser() {
           height={480}
         />
         <p className="mt-4 text-center text-[11px] tracking-[0.2em] text-muted uppercase">
-          Out and back again.
+          There and back again.
         </p>
       </div>
 
