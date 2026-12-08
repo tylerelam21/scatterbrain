@@ -4,6 +4,7 @@ import { journalEntries } from "@/lib/db/schema";
 import type { JournalCategory, JournalContent, JournalStatus } from "@/lib/journal/constants";
 import type { Visibility } from "@/lib/content/visibility";
 import { indexSearchDocument, removeSearchDocument } from "@/lib/search";
+import { todayInSiteTimeZone } from "@/lib/format/calendar-date";
 
 // Public "Notes" — finished (COMPLETE), visibility=PUBLIC entries only,
 // for the new public-site Notes section and the homepage's "Recent Notes".
@@ -57,7 +58,7 @@ export async function createJournalEntry(
     category: JournalCategory | null;
   }> = {},
 ) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInSiteTimeZone();
   const [created] = await db
     .insert(journalEntries)
     .values({

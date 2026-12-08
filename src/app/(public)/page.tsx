@@ -12,13 +12,13 @@ import { SelectedProjects } from "@/components/home/selected-projects";
 import { RecentNotes } from "@/components/home/recent-notes";
 import { CommonplaceTiles } from "@/components/home/commonplace-tiles";
 import { ClosingInvitation } from "@/components/home/closing-invitation";
-import { SiteFooter } from "@/components/home/site-footer";
 
 // One site, one view: the owner sees exactly what visitors see, just with
 // inline editing unlocked (see PublicIdentity/SelectedProjects/
 // ClosingInvitation's `editable` prop) — no separate private dashboard to
 // maintain. Section order follows the Dec 2026 design brief: hero, Lately,
-// workshop, notebook, commonplace, invitation, footer.
+// workshop, notebook, commonplace, invitation. The footer comes from
+// the (public) layout, shared with every other public page.
 export default async function Home() {
   const session = await auth();
   const isOwner = session?.user?.role === "OWNER";
@@ -34,7 +34,7 @@ export default async function Home() {
   ]);
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 py-24">
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 pt-24">
       {isOwner && (
         <Link
           href="/settings"
@@ -59,8 +59,6 @@ export default async function Home() {
         email={content["home.email"] ?? ""}
         editable={isOwner}
       />
-
-      <SiteFooter linkedin={content["home.linkedin"] ?? ""} github={content["home.github"] ?? ""} />
     </main>
   );
 }

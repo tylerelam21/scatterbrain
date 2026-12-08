@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatCalendarDate } from "@/lib/format/calendar-date";
 import { notFound } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getOwnerUser } from "@/lib/db/queries/users";
@@ -44,11 +45,7 @@ export default async function NotePage({ params }: { params: Promise<{ id: strin
 
       <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-muted">
         <span>
-          {new Date(entry.journalDate).toLocaleDateString(undefined, {
-            month: "long",
-            day: "numeric",
-            year: "numeric",
-          })}
+          {formatCalendarDate(entry.journalDate)}
         </span>
         {isOwner && entry.visibility !== "PUBLIC" && <span>Unpublished</span>}
         {isOwner ? (
