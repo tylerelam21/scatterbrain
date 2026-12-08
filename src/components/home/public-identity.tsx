@@ -1,7 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { InlineEditable } from "./inline-editable";
 import { setSiteContentField } from "@/server/actions/site";
-import { HomeDoodle } from "./home-doodle";
 
 export const HERO_INTRO_DEFAULT =
   "I'm Tyler. I live in Atlanta, I like building things, and I think about faith and work more than is probably normal.";
@@ -16,7 +16,9 @@ interface PublicIdentityProps {
 // (not a photo) anchoring the page, per the Dec 2026 design brief's split
 // hero. An uploaded hero photo never actually rendered here successfully
 // (blocked by a storage CORS issue the whole time it existed), so this
-// replaces that slot rather than sitting alongside it.
+// replaces that slot rather than sitting alongside it. The illustration
+// itself (public/home/house-illustration.webp) is a commissioned line-art
+// drawing of Tyler's actual house.
 export function PublicIdentity({ intro, editable }: PublicIdentityProps) {
   return (
     <div className="grid grid-cols-1 gap-10 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-12">
@@ -53,7 +55,15 @@ export function PublicIdentity({ intro, editable }: PublicIdentityProps) {
         </div>
       </div>
 
-      <HomeDoodle className="mx-auto h-auto w-[220px] shrink-0 sm:mx-0 sm:w-[280px]" />
+      <Image
+        src="/home/house-illustration.webp"
+        alt="A line-art illustration of Tyler's house"
+        width={1536}
+        height={1024}
+        priority
+        className="mx-auto h-auto w-[260px] shrink-0 rounded-sm sm:mx-0 sm:w-[340px]"
+        style={{ boxShadow: "var(--note-shadow)" }}
+      />
     </div>
   );
 }
