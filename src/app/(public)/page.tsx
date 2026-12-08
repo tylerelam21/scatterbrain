@@ -6,7 +6,9 @@ import { listProjects } from "@/lib/db/queries/work";
 import { listPublicJournalEntries } from "@/lib/db/queries/journal";
 import { listPublicBrainItems } from "@/lib/db/queries/brain";
 import { SITE_CONTENT_KEYS } from "@/lib/site/content-keys";
+import { ABOUT_TAGLINE_DEFAULT, ABOUT_BODY_DEFAULT } from "@/lib/site/about-content";
 import { PublicIdentity, HERO_INTRO_DEFAULT } from "@/components/home/public-identity";
+import { AboutTeaser } from "@/components/home/about-teaser";
 import { LatelyStrip } from "@/components/home/lately-strip";
 import { SelectedProjects } from "@/components/home/selected-projects";
 import { RecentNotes } from "@/components/home/recent-notes";
@@ -16,9 +18,10 @@ import { ClosingInvitation } from "@/components/home/closing-invitation";
 // One site, one view: the owner sees exactly what visitors see, just with
 // inline editing unlocked (see PublicIdentity/SelectedProjects/
 // ClosingInvitation's `editable` prop) — no separate private dashboard to
-// maintain. Section order follows the Dec 2026 design brief: hero, Lately,
-// workshop, notebook, commonplace, invitation. The footer comes from
-// the (public) layout, shared with every other public page.
+// maintain. Section order: hero, an About-me teaser (text + the house
+// illustration that used to live in the hero), Lately, workshop,
+// notebook, commonplace, invitation. The footer comes from the (public)
+// layout, shared with every other public page.
 export default async function Home() {
   const session = await auth();
   const isOwner = session?.user?.role === "OWNER";
@@ -45,6 +48,11 @@ export default async function Home() {
       )}
 
       <PublicIdentity intro={content["home.heroIntro"] || HERO_INTRO_DEFAULT} editable={isOwner} />
+
+      <AboutTeaser
+        tagline={content["home.aboutTagline"] || ABOUT_TAGLINE_DEFAULT}
+        body={content["home.aboutBody"] || ABOUT_BODY_DEFAULT}
+      />
 
       <LatelyStrip body={content["now.body"] ?? ""} />
 
