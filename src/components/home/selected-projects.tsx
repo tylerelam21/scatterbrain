@@ -19,9 +19,9 @@ const ILLUSTRATED_COVERS: Record<string, string> = {
   "terminus-painting": "/work/terminus-cover.svg",
 };
 
-// Homepage "01 / From the workshop" — a simple tile grid of real featured
-// work, not the old alternating-spread layout (that treatment now lives
-// on each project's own case-study page). Real project data only; no
+// Homepage "Selected Work" — a simple tile grid of real featured work,
+// not the old alternating-spread layout (that treatment now lives on
+// each project's own case-study page). Real project data only; no
 // placeholder tiles when there's nothing featured yet.
 export function SelectedProjects({
   projects,
@@ -34,7 +34,7 @@ export function SelectedProjects({
 
   return (
     <section className="mt-16 border-t border-border pt-8">
-      <h2 className="text-xs tracking-[0.15em] text-muted uppercase">01 / From the workshop</h2>
+      <h2 className="text-xs tracking-[0.15em] text-muted uppercase">Selected work</h2>
 
       {projects.length === 0 ? (
         <p className="mt-6 text-sm text-muted">Nothing marked Featured yet.</p>

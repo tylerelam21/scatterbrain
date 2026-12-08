@@ -10,14 +10,14 @@ interface ClosingInvitationProps {
 }
 
 // Centered closing note, split from the footer proper — the footer is
-// just attribution/links now (see SiteFooter).
+// just attribution/links now (see SiteFooter). No aphorism-style headline
+// here on purpose; the bio line and a plain "say hello" are enough.
 export function ClosingInvitation({ bio, email, editable }: ClosingInvitationProps) {
   if (!email && !editable) return null;
 
   return (
     <section className="mt-20 border-t border-border py-16 text-center">
-      <h2 className="font-display text-2xl text-ink italic">Good things are rarely built alone.</h2>
-      <p className="mx-auto mt-3 max-w-md text-sm text-muted">
+      <p className="mx-auto max-w-md text-sm text-muted">
         <InlineEditable
           value={bio}
           editable={editable}
