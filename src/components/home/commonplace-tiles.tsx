@@ -45,7 +45,7 @@ export function CommonplaceTiles({ items }: { items: CommonplaceTileItem[] }) {
             className="flex aspect-[4/3] flex-col items-center justify-center rounded-lg p-6 text-center transition-opacity hover:opacity-90"
             style={TILE_STYLES[index % TILE_STYLES.length]}
           >
-            <p className="font-display text-xl leading-snug">{item.title || item.content}</p>
+            <p className="font-display text-xl leading-snug whitespace-pre-wrap">{item.title || item.content}</p>
             <p className="mt-3 text-xs tracking-[0.1em] uppercase opacity-70">
               {TYPE_LABELS[item.type] ?? item.type}
             </p>
