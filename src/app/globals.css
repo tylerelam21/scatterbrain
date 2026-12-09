@@ -194,6 +194,15 @@ body {
   margin: 0.75em 0;
 }
 
+/* Tailwind's preflight strips list markers; put them back so bullet and
+   numbered lists read as lists, in the editor and on published pages. */
+.journal-editor .ProseMirror ul {
+  list-style: disc;
+}
+.journal-editor .ProseMirror ol {
+  list-style: decimal;
+}
+
 .journal-editor .ProseMirror blockquote {
   border-left: 2px solid var(--border);
   padding-left: 1em;

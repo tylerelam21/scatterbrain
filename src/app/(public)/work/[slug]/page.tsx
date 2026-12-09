@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { generateHTML } from "@tiptap/core";
+import { renderToHTMLString } from "@tiptap/static-renderer/pm/html-string";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import { auth } from "@/lib/auth";
@@ -38,9 +38,16 @@ export default async function ProjectPage({ params, searchParams }: ProjectPageP
 
   const technologies = await listTechnologiesForProject(project.id);
 
+  // Rendered on the server, so this must not touch the DOM: @tiptap/core's
+  // generateHTML needs `window` and crashed every case study with a body
+  // for visitors. The static renderer builds the same HTML as a string
+  // (text and attributes escaped) without a browser.
   const bodyHtml =
     !editable && project.contentJson
-      ? generateHTML(project.contentJson as ProjectContent, [StarterKit, Image])
+      ? renderToHTMLString({
+          content: project.contentJson as ProjectContent,
+          extensions: [StarterKit, Image],
+        })
       : "";
 
   // Prev/next reuse the exact same ordering as the /work listing, so
@@ -194,7 +201,16 @@ export default async function ProjectPage({ params, searchParams }: ProjectPageP
               />
             ) : (
               bodyHtml && (
-                <div className="journal-editor mt-10" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+                // Inner .ProseMirror so the read-only body picks up the same
+                // .journal-editor typography the owner sees while editing;
+                // minHeight 0 drops the editor's 50vh writing area.
+                <div className="journal-editor mt-10">
+                  <div
+                    className="ProseMirror"
+                    style={{ minHeight: 0 }}
+                    dangerouslySetInnerHTML={{ __html: bodyHtml }}
+                  />
+                </div>
               )
             )}
           </div>

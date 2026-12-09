@@ -23,6 +23,7 @@
     "@tiptap/pm": "^3.31.3",
     "@tiptap/react": "^3.31.3",
     "@tiptap/starter-kit": "^3.31.3",
+    "@tiptap/static-renderer": "^3.31.3",
     "chess.js": "^1.4.0",
     "drizzle-orm": "^0.45.2",
     "next": "16.3.4",
